@@ -39,7 +39,7 @@ i{position:absolute;width:11px;height:15px;animation:rain 1.7s ease-in forwards}
 <button id="listen" aria-label="Повторить задание"><svg viewBox="0 0 64 64"><path d="M5 22H16L31 9Q35 6 35 12V52Q35 58 31 55L16 42H5Z"/><path d="M43 21Q54 32 43 43M51 12Q70 32 51 52" stroke="white" fill="none" stroke-width="5" stroke-linecap="round"/></svg></button>
 <button id="reset" aria-label="Начать уровень сначала" hidden><svg viewBox="0 0 64 64"><path d="M13 25A22 22 0 1 1 13 43" fill="none" stroke="white" stroke-width="9"/><path d="M3 8V33L28 30Z"/></svg></button>
 <button id="jump" aria-label="Прыгнуть" hidden><svg viewBox="0 0 64 64"><path d="M4 31 28 6Q32 2 36 6L60 31Q65 38 56 38H42V55Q42 60 37 60H27Q22 60 22 55V38H8Q0 38 4 31"/></svg></button>
-<div id="question"></div><div id="cards" hidden><button></button><button></button><button></button></div><div id="conf"></div>
+<div id="question"></div><div id="cards" hidden><button></button><button></button><button></button><button></button></div><div id="conf"></div>
 <style>
 #tools,#modes,#meter,#market,#loot{position:absolute;display:flex;align-items:center;justify-content:center;gap:1vmin}
 #tools{bottom:6%;right:4%}#tools button,#modes button,#market button{position:relative;font-size:clamp(23px,5vmin,50px)}
@@ -66,7 +66,25 @@ button.hint{animation:beat .55s infinite;outline:6px solid #fffa;filter:brightne
 <div id="modes"><button aria-label="Лёгкий">★</button><button aria-label="Приключение">★★</button><button aria-label="Мастер">★★★</button></div>
 <div id="tools"><button id="shop" aria-label="Лавка">🛍️</button></div>
 <div id="loot"><span>◆</span><span>◆</span><span>◆</span></div>
-<div id="market" hidden><div id="tabs"><button>🎩</button><button>👕</button><button>⚡</button><button>🏆</button></div><div id="merch"></div><footer><button id="exitShop" aria-label="Закрыть">×</button><button id="buy" aria-label="Подтвердить">✓</button></footer></div>
+<div id="turn" hidden><div id="showcase"></div><div class="turnArrow">↶　↷</div></div>
+<div id="market" hidden>
+ <div id="tabs">
+  <button aria-label="За монеты"><span class="coin">★</span></button>
+  <button aria-label="Кристаллы островов">💎</button>
+  <button aria-label="Мои вещи">👕</button>
+  <button aria-label="Награды">🏆</button>
+ </div>
+ <div id="islands"><div id="regions" hidden><button>🌴</button><button>🌊</button><button>☀️</button><button>❄️</button><button>🌙</button></div><b id="wallet" hidden></b></div>
+ <div id="merch"></div>
+ <div id="pages"><button id="prev" aria-label="Назад">‹</button><b id="pips"></b><button id="next" aria-label="Дальше">›</button></div>
+ <footer><button id="exitShop" aria-label="Закрыть">×</button><button id="buy" aria-label="Подтвердить">✓</button></footer>
+</div>
+<div id="brand" hidden><span>ДОЛИНА</span>СОКРОВИЩ</div>
+<div id="streak" hidden></div>
+<div id="report" hidden></div>
+<button id="chest" hidden aria-label="Открыть сундук"></button>
+<div id="tip" hidden></div>
+<div id="air" hidden><svg viewBox="0 0 64 64"><path d="M5 32L32 6L59 32L54 40L38 27V54H26V27L10 40Z"/></svg></div>
 <div id="meter" hidden><div id="needle"></div></div>
 <button id="left" hidden aria-label="Влево">←</button><button id="right" hidden aria-label="Вправо">→</button>
 <button id="duck" hidden aria-label="Подкат">↓</button><button id="bolt" hidden aria-label="Рывок">ϟ</button>
@@ -103,5 +121,102 @@ body.selecting #go{top:90%;width:min(20vmin,180px)}body.selecting #listen{right:
 #cards{gap:min(2vw,4vh)}#cards.three button{width:min(24vw,23vh);font-size:min(11vw,12vh)}
 #cards.three{left:52%}#cards button.look{outline:7px solid #44eeff}
 @media(max-aspect-ratio:1/1){#market{left:50%;top:72%;width:95%;max-height:55%;padding:2vmin}#merch button{width:min(26vw,14vh);height:min(23vw,13vh);font-size:min(10vw,7.2vh)}#merch small{font-size:min(4.5vw,3.5vh)}#cards button,#cards.three button{width:28vw;font-size:14vw}#cards,#cards.three,#question{left:50%}#tabs button{width:10vw;font-size:6vw}}
+</style>
+<style>
+button{font-family:system-ui;transition:box-shadow .16s,background .16s}
+body[data-state=shop] #sky{filter:saturate(.88) brightness(.52) blur(6px)!important;transform:scale(1.05)}
+body[data-state=shop] #shade{background:radial-gradient(ellipse at 24% 40%,#62fff209,transparent 37%,#08154542)}
+body[data-state=pick] #track{display:none}
+#chest{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;background:none;border:0;box-shadow:none;border-radius:0}
+#chest span{position:absolute;top:41%;left:var(--pos,45%);font-size:min(12vw,10vh);margin-left:-.6em;animation:tap .55s infinite alternate;filter:drop-shadow(0 4px 3px #002963a1)}
+@keyframes tap{to{transform:translateY(17%)}}
+#chest.opened{pointer-events:none}
+#chest b,#chest strong{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;animation:beatTip .3s ease-out}
+#chest b{top:11%;font:900 min(15vw,12vh)/1 system-ui;letter-spacing:.07em;color:#ffdd18;paint-order:stroke fill;-webkit-text-stroke:.09em #af5200;text-shadow:0 .09em #a83b14,0 .16em .1em #11194d6e}
+#chest strong{top:26%;font-size:min(6vw,4.7vh);background:#0e2562e6;border:2px solid #fff9;border-radius:99px;padding:.1em .82em}
+body[data-state=reward] #track{display:none}
+#brand{position:absolute;pointer-events:none;top:3%;left:50%;transform:translateX(-50%) rotate(-3deg);text-align:center;letter-spacing:-.045em;font:bold min(6.7vh,7.3vw) / .99 system-ui;color:#ffdd35;paint-order:stroke fill;-webkit-text-stroke:.14em #53244a;text-shadow:0 .09em #c46417,0 .16em #411f48,0 .21em .1em #211c4f6b}
+#brand span{display:block;color:white;font-size:.81em;letter-spacing:.025em}
+#choose{inset:23% 0 26%;align-items:center}
+#choose button{width:min(43vw,56vh)}
+#choose b{top:96%;font-weight:850;font-size:clamp(16px,3.8vmin,44px);color:white;box-shadow:0 4px 0 #071738,0 6px 12px #0315354d;padding:.24em 1.2em;background:linear-gradient(#1b8cbd,#13478c);border:3px solid #fff}
+#choose .on b{background:linear-gradient(#16af79,#08744e);outline:3px solid #bbff63}
+#choose .on:before{display:none}
+#choose .on b:before{content:'✓';margin-right:.3em}
+#fresh,#change,#shop{box-shadow:0 4px 0 #041947a6,inset 0 3px 4px #ffffff5e}
+#shop{background:linear-gradient(#fac548,#e5541f);font-size:clamp(23px,6vmin,65px)}
+.notify:after{content:'';position:absolute;top:-5%;right:0;width:24%;aspect-ratio:1;border:2px solid white;border-radius:50%;background:#ff2657;box-shadow:0 2px 6px #001c3d66}
+#turn{position:absolute;left:0;top:13%;width:46%;height:80%;cursor:grab}
+#turn:active{cursor:grabbing}
+#showcase,#streak,#tip,#report{background:linear-gradient(#10396bea,#1a1856ed);border:2px solid #fff9;box-shadow:0 4px 0 #03152466,0 5px 19px #12295444;border-radius:100px;padding:.29em .99em;position:absolute;text-align:center;white-space:nowrap;transform:translateX(-50%);left:50%}
+#showcase{top:85%;font-size:min(3.9vh,3vw)}
+.turnArrow{position:absolute;top:72%;left:50%;width:100%;text-align:center;transform:translateX(-50%);font-size:6vmin;color:white;text-shadow:0 3px 6px #0f244c}
+#market{left:72%;top:50%;padding:2.1vmin 2.4vmin 2.7vmin;width:min(53vw,84vh);gap:1.55vmin;min-height:84%;border:3px solid #67e9ff;border-radius:5vmin;background:linear-gradient(145deg,#145c91f8,#112959 66%,#241c53);box-shadow:inset 0 6px 7px #c5f6ff33,0 7px #071a41,0 16px 40px #060e39a8}
+#market #tabs{width:98%;justify-content:space-between;gap:1vmin;background:#020f3566;padding:1vmin;border-radius:3vmin}
+#tabs button{border:2px solid transparent;width:23%;height:9vh;border-radius:2.4vmin;background:none;box-shadow:none;font-size:5.7vh}
+#tabs button.chosen{border-color:white;background:linear-gradient(#00e4ed,#0084de);box-shadow:0 4px #074391}
+#tabs button .coin{font-size:4vh}
+#market #merch{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8vmin;min-height:42vh;align-content:center;justify-items:center}
+#market #merch.pair{grid-template-columns:repeat(2,1fr);min-height:32vh}
+#merch button{overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#9ee3ff,#57b1e6 52%,#2967bc);border-radius:2.8vmin;width:min(14.7vw,21vh);height:21vh;border:2px solid #ffffff99;display:flex;align-items:center;justify-content:center;box-shadow:0 4px #04163c,inset 0 1px 5px #fff7}
+#merch.pair button{width:min(20vw,30vh);height:30vh}
+#merch button span{font-size:min(10vh,8vw);padding-bottom:2vh;filter:drop-shadow(0 3px 4px #08255255)}
+#merch img{height:88%;width:100%;position:absolute;object-fit:contain;top:-1%;filter:drop-shadow(0 4px 2px #12274642)}
+#merch button.chosen{background:radial-gradient(#fff6a0,#ffb617);outline:3px solid #ffeb68;outline-offset:1px;border-color:#fff;transform:none}
+#merch button.worn:after{content:'✓';position:absolute;right:2%;top:2%;color:white;background:#08b870;border-radius:50%;font:bold 2.4vh system-ui;width:1.4em}
+#merch button small{position:absolute;bottom:0;left:0;right:0;background:#0b225ae8;line-height:1.4;text-align:center;color:#fff4ab;font-size:3.1vh}
+#market #buy{font-weight:900;color:#fff;border:3px solid #caffb9;box-shadow:0 5px #116a58,inset 0 2px 3px #fff6;background:linear-gradient(#91ef35,#19b253);text-shadow:0 2px 2px #0d5e51;min-width:16vw;height:9.1vh;font-size:min(4.5vh,3.5vw);width:auto;padding:0 2.4vmin;aspect-ratio:auto}
+#market #buy.takeoff{background:linear-gradient(#ffbd28,#e64424)}
+#pages,#regions,#islands{display:flex;gap:1.3vmin;align-items:center;justify-content:center}
+#pages button,#regions button{width:6.7vh;height:6.7vh;font-size:3.4vh;line-height:1;border:2px solid #ffffff8a;box-shadow:0 3px #082553}
+#pages button{font-size:5vh;line-height:.8}
+#pips{font:800 2.7vh system-ui}
+#regions .complete:after{content:'🏅';position:absolute;top:-.44em;right:-.29em;font-size:.73em}
+#bolt.cooling{filter:grayscale(.8);opacity:.64}
+#regions .chosen{background:var(--tone);border-color:white}
+#wallet{color:var(--tone);font-size:3.4vh}
+#exitShop{width:8.6vh;font-size:6vh!important}
+#streak{top:17%;font-size:clamp(15px,3.4vmin,38px);color:#fff86e;pointer-events:none}
+#tip{top:27%;font-size:clamp(18px,4.2vmin,44px);color:#ffe956;pointer-events:none;animation:beatTip .22s}
+@keyframes beatTip{from{transform:translateX(-50%) scale(.75)}}
+#report{top:11%;font-size:min(4vmin,3.4vw);color:#fff4c9}
+#air{position:absolute;right:5%;bottom:5%;width:clamp(68px,13vmin,145px);aspect-ratio:1;border-radius:50%;background:linear-gradient(#60d3ff,#1669e1);border:4px solid white;display:grid;place-items:center;box-shadow:0 6px #084ba3}
+#air.active{scale:.91;background:linear-gradient(#9aff84,#00a660)}
+#cards.four{left:52%}#cards.four button{width:min(20vw,19vh);font-size:min(9vw,10vh)}
+#conf{z-index:20}
+@media(max-aspect-ratio:1/1){
+ #brand{top:13%;font-size:min(8vw,5.2vh)}
+ #listen{bottom:auto;top:4%;right:calc(5% + clamp(48px,8vmin,85px))}
+ #track{top:calc(4% + 50px);left:50%;width:44vw}
+ #loot{top:calc(4% + 78px)}
+ #streak{top:calc(4% + 106px)}
+ #tip{top:calc(4% + 140px)}
+ body[data-state=rest] #track,body[data-state=quiz] #track,body[data-state=pass] #track{display:none}
+ #choose{inset:26% 0 29%}
+ #choose button{width:45vw}
+ #choose b{font-size:4.7vw;padding:.24em .65em;top:99%}
+ #turn{width:100%;top:3%;height:39%}
+ #showcase{font-size:min(4vw,2.4vh);top:88%}
+ .turnArrow{display:none}
+ #market{width:94%;top:71%;left:50%;min-height:52%;height:53%;padding:1vmin;gap:1.5vmin}
+ #market #tabs{width:92%;padding:.4vh}
+ #tabs button,#tabs button.chosen{height:5.2vh;font-size:3.85vh}
+ #tabs button .coin{font-size:2.6vh}
+ #market #merch{min-height:25vh;gap:1.2vh}
+ #merch button{width:min(26vw,13.4vh);height:12.3vh}
+ #merch button span{font-size:5.9vh}
+ #merch button small{font-size:1.95vh}
+ #merch button.worn:after{font-size:1.7vh}
+ #market #merch.pair{min-height:20vh}
+ #merch.pair button{width:35vw;height:17vh}
+ #market #buy{font-size:3vh;min-width:30vw;height:5.5vh}
+ #pages button,#regions button{width:4.8vh;height:4.8vh;font-size:3.1vh}
+ #pips,#wallet{font-size:2.25vh}
+ #exitShop{width:5.6vh;font-size:4vh!important}
+ #cards.four{display:grid;grid-template-columns:1fr 1fr;top:45%;gap:3.5vw;left:50%}
+ #cards.four button{width:min(32vw,20vh);font-size:min(16vw,11vh)}
+ #question{font-size:6.7vw;top:16%}
+ #report{top:13%;font-size:4.4vw}
+}
 </style>
 <script>const voices=@@SND@@,tasks=@@TASKS@@;</script><script>@@JS@@</script></body></html>

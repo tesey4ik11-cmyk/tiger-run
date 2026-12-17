@@ -1,0 +1,554 @@
+[
+  {
+    "subject": 1,
+    "mode": 1,
+    "voice": 351,
+    "choices": [
+      "5",
+      "4",
+      "3"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 1,
+    "mode": 1,
+    "voice": 352,
+    "choices": [
+      "5",
+      "4",
+      "6"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 1,
+    "mode": 1,
+    "voice": 353,
+    "choices": [
+      "3",
+      "2",
+      "4"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 1,
+    "mode": 1,
+    "voice": 354,
+    "choices": [
+      "🦊",
+      "🐟",
+      "🐘"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 1,
+    "mode": 1,
+    "voice": 355,
+    "choices": [
+      "🌲",
+      "🐱",
+      "🐘"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 1,
+    "mode": 1,
+    "voice": 356,
+    "choices": [
+      "4",
+      "3",
+      "5"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 1,
+    "mode": 2,
+    "voice": 357,
+    "choices": [
+      "5",
+      "6",
+      "7",
+      "4"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 1,
+    "mode": 2,
+    "voice": 358,
+    "choices": [
+      "5",
+      "6",
+      "4",
+      "7"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 1,
+    "mode": 2,
+    "voice": 359,
+    "choices": [
+      "🦀",
+      "🐘",
+      "🐋",
+      "🐍"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 1,
+    "mode": 2,
+    "voice": 360,
+    "choices": [
+      "5",
+      "6",
+      "4",
+      "7"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 1,
+    "mode": 2,
+    "voice": 361,
+    "choices": [
+      "4",
+      "5",
+      "3",
+      "6"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 1,
+    "mode": 2,
+    "voice": 362,
+    "choices": [
+      "🐍",
+      "🐘",
+      "🌹",
+      "🐐"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 2,
+    "mode": 1,
+    "voice": 363,
+    "choices": [
+      "🐧",
+      "🐬",
+      "🦇"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 2,
+    "mode": 1,
+    "voice": 364,
+    "choices": [
+      "🌙",
+      "☀️",
+      "🌍"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 2,
+    "mode": 1,
+    "voice": 365,
+    "choices": [
+      "🌍",
+      "☀️",
+      "🌙"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 2,
+    "mode": 1,
+    "voice": 366,
+    "choices": [
+      "🐢",
+      "🐬",
+      "🐠"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 2,
+    "mode": 1,
+    "voice": 367,
+    "choices": [
+      "🌱",
+      "🍄",
+      "🪨"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 2,
+    "mode": 1,
+    "voice": 368,
+    "choices": [
+      "🐜",
+      "🕷️",
+      "🐌"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 2,
+    "mode": 2,
+    "voice": 369,
+    "choices": [
+      "🐬",
+      "🐟",
+      "🐊",
+      "🐢"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 2,
+    "mode": 2,
+    "voice": 370,
+    "choices": [
+      "🦇",
+      "🐝",
+      "🦅",
+      "🦋"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 2,
+    "mode": 2,
+    "voice": 371,
+    "choices": [
+      "🌍",
+      "🌙",
+      "☀️",
+      "🪐"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 2,
+    "mode": 2,
+    "voice": 372,
+    "choices": [
+      "🐸",
+      "🐍",
+      "🦎",
+      "🐢"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 2,
+    "mode": 2,
+    "voice": 373,
+    "choices": [
+      "🧊",
+      "💧",
+      "☁️",
+      "🔥"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 2,
+    "mode": 2,
+    "voice": 374,
+    "choices": [
+      "🍄",
+      "🌲",
+      "🌼",
+      "🌵"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 3,
+    "mode": 1,
+    "voice": 375,
+    "choices": [
+      "🚲",
+      "🚌",
+      "🚗"
+    ],
+    "translation": 376
+  },
+  {
+    "subject": 3,
+    "mode": 1,
+    "voice": 377,
+    "choices": [
+      "🐢",
+      "🐇",
+      "🐠"
+    ],
+    "translation": 378
+  },
+  {
+    "subject": 3,
+    "mode": 1,
+    "voice": 379,
+    "choices": [
+      "🍌",
+      "🍊",
+      "🍏"
+    ],
+    "translation": 380
+  },
+  {
+    "subject": 3,
+    "mode": 1,
+    "voice": 381,
+    "choices": [
+      "🐬",
+      "🐘",
+      "🐟"
+    ],
+    "translation": 382
+  },
+  {
+    "subject": 3,
+    "mode": 1,
+    "voice": 383,
+    "choices": [
+      "🌧️",
+      "🌞",
+      "🌙"
+    ],
+    "translation": 384
+  },
+  {
+    "subject": 3,
+    "mode": 1,
+    "voice": 385,
+    "choices": [
+      "🕷️",
+      "🐝",
+      "🐌"
+    ],
+    "translation": 386
+  },
+  {
+    "subject": 3,
+    "mode": 2,
+    "voice": 387,
+    "choices": [
+      "🐧",
+      "🐬",
+      "🐔",
+      "🦅"
+    ],
+    "translation": 388
+  },
+  {
+    "subject": 3,
+    "mode": 2,
+    "voice": 389,
+    "choices": [
+      "🦇",
+      "🐦",
+      "🦋",
+      "🦉"
+    ],
+    "translation": 390
+  },
+  {
+    "subject": 3,
+    "mode": 2,
+    "voice": 391,
+    "choices": [
+      "🥕",
+      "🍏",
+      "🍌",
+      "🍓"
+    ],
+    "translation": 392
+  },
+  {
+    "subject": 3,
+    "mode": 2,
+    "voice": 393,
+    "choices": [
+      "🐸",
+      "🐍",
+      "🐱",
+      "🐌"
+    ],
+    "translation": 394
+  },
+  {
+    "subject": 3,
+    "mode": 2,
+    "voice": 395,
+    "choices": [
+      "🌙",
+      "☀️",
+      "🌍",
+      "⭐"
+    ],
+    "translation": 396
+  },
+  {
+    "subject": 3,
+    "mode": 2,
+    "voice": 397,
+    "choices": [
+      "🐘",
+      "🐁",
+      "🐴",
+      "🐇"
+    ],
+    "translation": 398
+  },
+  {
+    "subject": 4,
+    "mode": 1,
+    "voice": 399,
+    "choices": [
+      "🐭",
+      "🐈",
+      "🐕"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 4,
+    "mode": 1,
+    "voice": 400,
+    "choices": [
+      "🍎",
+      "👑",
+      "🪞"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 4,
+    "mode": 1,
+    "voice": 401,
+    "choices": [
+      "🦢",
+      "🦆",
+      "🐓"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 4,
+    "mode": 1,
+    "voice": 402,
+    "choices": [
+      "🐺",
+      "🦊",
+      "🐻"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 4,
+    "mode": 1,
+    "voice": 403,
+    "choices": [
+      "🐦",
+      "🐭",
+      "🐸"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 4,
+    "mode": 1,
+    "voice": 404,
+    "choices": [
+      "🐈",
+      "🐕",
+      "🐔"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 4,
+    "mode": 2,
+    "voice": 405,
+    "choices": [
+      "🐟",
+      "🦢",
+      "🐝",
+      "🐈"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 4,
+    "mode": 2,
+    "voice": 406,
+    "choices": [
+      "💨",
+      "☀️",
+      "🌙",
+      "⭐"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 4,
+    "mode": 2,
+    "voice": 407,
+    "choices": [
+      "🌹",
+      "🧊",
+      "👑",
+      "🪞"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 4,
+    "mode": 2,
+    "voice": 408,
+    "choices": [
+      "🌳",
+      "🐟",
+      "🐈",
+      "🦢"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 4,
+    "mode": 2,
+    "voice": 409,
+    "choices": [
+      "🐻",
+      "🐰",
+      "🐺",
+      "🦊"
+    ],
+    "translation": null
+  },
+  {
+    "subject": 4,
+    "mode": 2,
+    "voice": 410,
+    "choices": [
+      "🥚",
+      "🗝️",
+      "🏹",
+      "🪶"
+    ],
+    "translation": null
+  }
+]
