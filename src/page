@@ -1,0 +1,43 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Тигрёнок и долина сокровищ</title><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;position:fixed;inset:0;overflow:hidden;background:#24ccf4;font:900 clamp(19px,4vmin,44px) system-ui;color:white}
+#sky,canvas,#shade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#sky{background:url(data:image/png;base64,@@BG@@) center/cover no-repeat;transition:filter 1s}
+#shade{background:linear-gradient(#14275835,transparent 25%,transparent 68%,#08243655);box-shadow:inset 0 0 14vmin #00335335}
+button,.pill{display:grid;place-items:center;position:absolute;color:white;border:3px solid #fff9;border-radius:99px;background:linear-gradient(#0e7796ed,#07335cee);box-shadow:0 4px 0 #092b4d99,0 6px 12px #0618384d,inset 0 2px 3px #ffffff42;cursor:pointer;width:clamp(48px,8vmin,85px);aspect-ratio:1;padding:0}
+button:active{scale:.95}svg{width:57%;fill:currentColor;filter:drop-shadow(0 2px 1px #14205244)}[hidden]{display:none!important}
+#pause{left:3%;top:4%}#sound{right:3%;top:4%}#score{left:3%;top:4%;display:flex;gap:.45em;padding:0 .7em 0 .24em;aspect-ratio:auto;width:auto;height:clamp(46px,8vmin,85px);pointer-events:none}
+.coin{display:grid;place-items:center;width:1.55em;aspect-ratio:1;border-radius:50%;border:3px solid #fff19e;background:linear-gradient(#fff65a,#ff9700);color:#e77b00;font-size:1.07em;box-shadow:inset 0 0 0 2px #f49300,0 2px #a75211;text-shadow:0 1px #fff398}
+#track{position:absolute;left:50%;top:5%;transform:translateX(-50%);width:min(35%,420px);height:clamp(28px,5.6vmin,55px);display:flex;align-items:center;gap:.25em}
+#track b{font-size:.76em;text-shadow:0 2px 3px #004d78;min-width:1em;text-align:center}
+#track div{flex:1;background:#10406a;box-shadow:0 2px 5px #00335788;height:43%;border:2px solid white;border-radius:30px;overflow:hidden}
+#fill{display:block;width:0%;height:100%;border-radius:40px;background:linear-gradient(#fff58b,#ffa308)}
+#track svg{width:1.4em}
+#go{left:50%;top:81%;transform:translate(-50%,-50%);width:clamp(116px,25vmin,237px);aspect-ratio:1.58;border:5px solid white;background:linear-gradient(#cffe49,#58d315 57%,#14ac29);box-shadow:0 6px #08742e,0 11px 16px #02353277,inset 0 5px 5px #ffffff9e}
+#go svg{width:36%;animation:beat 1.65s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.13)}}
+#jump{bottom:4%;right:5%;width:clamp(68px,14vmin,136px);background:linear-gradient(#ffdd49,#ff8911);box-shadow:0 5px #a24306,0 9px 16px #12354555,inset 0 4px 3px #fffa;border:4px solid white}
+#jump.hint{animation:beat .55s infinite;outline:6px solid #fff8}
+#again{right:3%;top:4%}#listen{top:4%;right:calc(5% + clamp(48px,8vmin,85px))}
+#reset{bottom:6%;left:5%}
+#cards{position:absolute;top:44%;left:56%;transform:translate(-50%,-50%);display:flex;gap:min(5vw,7vh)}
+#cards button{position:relative;width:min(32vw,29vh);aspect-ratio:1;border-radius:23%;background:linear-gradient(#fffef2,#ffe9a8);border:clamp(4px,.95vmin,10px) solid #ffbc27;box-shadow:inset 0 0 0 4px white,0 7px #b6641a,0 12px 20px #05314988;font:bold min(17vw,17vh) system-ui;color:#123963;line-height:1}
+body:has(.glow) #cards button.glow{box-shadow:0 0 25px 8px #bcf137}#cards svg{width:72%}#cards .glow{animation:beat .65s infinite;outline:8px solid #9bff54}#cards .bad{animation:no .3s}@keyframes no{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+#question{position:absolute;top:14%;left:56%;transform:translateX(-50%);display:flex;max-width:90vw;align-items:center;justify-content:center;filter:drop-shadow(0 4px 4px #26485277)}
+#question svg{width:min(10vw,8vh)}
+#veil{position:absolute;inset:0;background:#03264466;pointer-events:none}
+#conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+i{position:absolute;width:11px;height:15px;animation:rain 1.7s ease-in forwards}@keyframes rain{to{transform:translate(var(--dx),115vh) rotate(710deg)}}
+@media(max-aspect-ratio:1/1){#cards,#question{left:50%}#cards{top:38%}#cards button{width:38vw}#question{top:17%}#track{left:48%}#score{font-size:16px}#listen{top:auto;bottom:5%;right:4%}}
+</style></head><body>
+<div id="sky"></div><canvas></canvas><div id="shade"></div><div id="veil" hidden></div>
+<div class="pill" id="score"><span class="coin">★</span><span id="amount">0</span></div>
+<div id="track"><b id="level">1</b><div><span id="fill"></span></div><svg viewBox="0 0 60 54"><rect x="3" y="6" width="54" height="43" rx="8" fill="#b64616" stroke="#ffe983" stroke-width="4"/><path d="M4 23H56 M14 6V48 M46 6V48" stroke="#ffb823" stroke-width="6"/><rect x="22" y="18" width="16" height="15" rx="4" fill="#fff55d"/><circle cx="30" cy="25" r="3" fill="#643818"/></svg></div>
+<button id="go" aria-label="Играть"><svg viewBox="0 0 64 64"><path d="M10 9Q10 1 19 6L56 27Q65 32 56 37L19 58Q10 63 10 54Z"/></svg></button>
+<button id="again" aria-label="Пауза" hidden><svg viewBox="0 0 64 64"><rect x="10" y="8" width="16" height="48" rx="5"/><rect x="38" y="8" width="16" height="48" rx="5"/></svg></button>
+<button id="listen" aria-label="Повторить задание"><svg viewBox="0 0 64 64"><path d="M5 22H16L31 9Q35 6 35 12V52Q35 58 31 55L16 42H5Z"/><path d="M43 21Q54 32 43 43M51 12Q70 32 51 52" stroke="white" fill="none" stroke-width="5" stroke-linecap="round"/></svg></button>
+<button id="reset" aria-label="Начать уровень сначала" hidden><svg viewBox="0 0 64 64"><path d="M13 25A22 22 0 1 1 13 43" fill="none" stroke="white" stroke-width="9"/><path d="M3 8V33L28 30Z"/></svg></button>
+<button id="jump" aria-label="Прыгнуть" hidden><svg viewBox="0 0 64 64"><path d="M4 31 28 6Q32 2 36 6L60 31Q65 38 56 38H42V55Q42 60 37 60H27Q22 60 22 55V38H8Q0 38 4 31"/></svg></button>
+<div id="question"></div><div id="cards" hidden><button></button><button></button></div><div id="conf"></div>
+<script>const voices=@@SND@@,tasks=@@TASKS@@;</script><script>@@JS@@</script></body></html>
